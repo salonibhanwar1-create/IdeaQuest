@@ -858,3 +858,204 @@ nav {
     font-size: 25px;
   }
 }
+/* =========================================
+   HOW IT WORKS — IDEAQUEST
+========================================= */
+
+.how-section {
+  position: relative;
+  padding: 110px 8%;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(124, 58, 237, 0.13),
+      transparent 65%
+    ),
+    #0b0b14;
+  color: #f5f3ff;
+}
+
+.section-heading {
+  max-width: 750px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.section-tag {
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: clamp(34px, 5vw, 55px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #ffffff, #c4b5fd, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-heading > p:last-child {
+  color: #a5a5b5;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.steps-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.step-card {
+  position: relative;
+  min-height: 245px;
+  padding: 32px;
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(167, 139, 250, 0.09),
+      rgba(255, 255, 255, 0.018)
+    );
+  backdrop-filter: blur(12px);
+  transition: transform 0.35s ease, border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  overflow: hidden;
+}
+
+.step-card::before {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  top: -100px;
+  right: -70px;
+  background: rgba(139, 92, 246, 0.15);
+  filter: blur(45px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.step-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(167, 139, 250, 0.55);
+  box-shadow: 0 18px 45px rgba(91, 33, 182, 0.15);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 13px;
+  background: rgba(167, 139, 250, 0.12);
+  color: #c4b5fd;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(167, 139, 250, 0.1);
+}
+
+.step-card h3 {
+  color: #f5f3ff;
+  font-size: 21px;
+  margin-bottom: 15px;
+  letter-spacing: -0.5px;
+}
+
+.step-card p {
+  color: #999bb5;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .steps-container {
+    grid-template-columns: 1fr;
+    max-width: 550px;
+  }
+
+  .step-card {
+    min-height: auto;
+  }
+
+  .how-section {
+    padding: 80px 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  .how-section {
+    padding: 65px 5%;
+  }
+
+  .section-heading {
+    margin-bottom: 40px;
+  }
+
+  .step-card {
+    padding: 26px;
+  }
+
+  .section-heading h2 {
+    letter-spacing: -1px;
+  }
+}
+
+/* Clean centered homepage hero */
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 8%;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(124, 58, 237, 0.20),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 75% 70%,
+      rgba(6, 182, 212, 0.07),
+      transparent 45%
+    ),
+    #0b0b14;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  max-width: 950px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-description {
+  margin-left: auto;
+  margin-right: auto;
+}

@@ -23,7 +23,6 @@ const positions = [
   { x: 140, y: 510 },
 ]
 
-// Decorative stars distributed across the universe
 const backgroundStars = Array.from(
   { length: 100 },
   (_, index) => {
@@ -45,16 +44,6 @@ function Constellation({
   onSelect,
   isZooming = false,
 }) {
-  if (!opportunities.length) {
-    return (
-      <div className="constellation-empty">
-        <div className="empty-star">✦</div>
-        <h3>No opportunities discovered yet</h3>
-        <p>Try exploring another research topic.</p>
-      </div>
-    )
-  }
-
   const stars = opportunities.map((opportunity, index) => ({
     ...opportunity,
     id: opportunity.id ?? `opportunity-${index}`,
@@ -86,14 +75,18 @@ function Constellation({
         isZooming ? 'constellation-zooming' : ''
       }`}
     >
-      <div className="constellation-top-label">
-        <span>✦ OPPORTUNITY MAP</span>
-        <span>{opportunities.length} DISCOVERED</span>
-      </div>
+      {stars.length > 0 && (
+        <>
+          <div className="constellation-top-label">
+            <span>✦ OPPORTUNITY MAP</span>
+            <span>{opportunities.length} DISCOVERED</span>
+          </div>
 
-      <div className="constellation-toolbar">
-        <span>EXPLORE THE UNIVERSE</span>
-      </div>
+          <div className="constellation-toolbar">
+            <span>EXPLORE THE UNIVERSE</span>
+          </div>
+        </>
+      )}
 
       <svg
         className="constellation"
@@ -105,11 +98,7 @@ function Constellation({
           <radialGradient id="universeStarGlow">
             <stop offset="0%" stopColor="#ffffff" />
             <stop offset="35%" stopColor="#d8c9ff" />
-            <stop
-              offset="100%"
-              stopColor="#8b5cf6"
-              stopOpacity="0"
-            />
+            <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0" />
           </radialGradient>
 
           <radialGradient id="nebulaPurple">
@@ -136,51 +125,13 @@ function Constellation({
           className="constellation-scene"
           style={{ transform: sceneTransform }}
         >
-          {/* NEBULA BACKGROUND */}
-
           <g className="galaxy-nebula" filter="url(#nebulaBlur)">
-            <ellipse
-              cx="170"
-              cy="270"
-              rx="240"
-              ry="180"
-              fill="url(#nebulaPurple)"
-            />
-
-            <ellipse
-              cx="520"
-              cy="300"
-              rx="280"
-              ry="190"
-              fill="url(#nebulaBlue)"
-            />
-
-            <ellipse
-              cx="850"
-              cy="180"
-              rx="250"
-              ry="190"
-              fill="url(#nebulaCyan)"
-            />
-
-            <ellipse
-              cx="650"
-              cy="500"
-              rx="240"
-              ry="130"
-              fill="url(#nebulaPurple)"
-            />
-
-            <ellipse
-              cx="100"
-              cy="520"
-              rx="200"
-              ry="120"
-              fill="url(#nebulaBlue)"
-            />
+            <ellipse cx="170" cy="270" rx="240" ry="180" fill="url(#nebulaPurple)" />
+            <ellipse cx="520" cy="300" rx="280" ry="190" fill="url(#nebulaBlue)" />
+            <ellipse cx="850" cy="180" rx="250" ry="190" fill="url(#nebulaCyan)" />
+            <ellipse cx="650" cy="500" rx="240" ry="130" fill="url(#nebulaPurple)" />
+            <ellipse cx="100" cy="520" rx="200" ry="120" fill="url(#nebulaBlue)" />
           </g>
-
-          {/* BACKGROUND STARFIELD */}
 
           <g className="background-stars">
             {backgroundStars.map((star, index) => (
@@ -198,25 +149,23 @@ function Constellation({
             ))}
           </g>
 
-          {/* OPPORTUNITY CONSTELLATION LINES */}
+          {stars.length > 1 && (
+            <g className="constellation-lines">
+              {stars.slice(1).map((star, index) => {
+                const previous = stars[index]
 
-          <g className="constellation-lines">
-            {stars.slice(1).map((star, index) => {
-              const previous = stars[index]
-
-              return (
-                <line
-                  key={`line-${star.id}`}
-                  x1={previous.position.x}
-                  y1={previous.position.y}
-                  x2={star.position.x}
-                  y2={star.position.y}
-                />
-              )
-            })}
-          </g>
-
-          {/* OPPORTUNITY STARS */}
+                return (
+                  <line
+                    key={`line-${star.id}`}
+                    x1={previous.position.x}
+                    y1={previous.position.y}
+                    x2={star.position.x}
+                    y2={star.position.y}
+                  />
+                )
+              })}
+            </g>
+          )}
 
           <g className="opportunity-stars">
             {stars.map((star) => {
@@ -235,10 +184,7 @@ function Constellation({
                   aria-pressed={isSelected}
                   onClick={() => onSelect(star)}
                   onKeyDown={(event) => {
-                    if (
-                      event.key === 'Enter' ||
-                      event.key === ' '
-                    ) {
+                    if (event.key === 'Enter' || event.key === ' ') {
                       event.preventDefault()
                       onSelect(star)
                     }
@@ -250,21 +196,11 @@ function Constellation({
                     fill="url(#universeStarGlow)"
                   />
 
-                  <circle
-                    className="universe-star-core"
-                    r="2.5"
-                  />
+                  <circle className="universe-star-core" r="2.5" />
 
-                  <circle
-                    className="opportunity-hit-area"
-                    r="20"
-                  />
+                  <circle className="opportunity-hit-area" r="20" />
 
-                  <text
-                    className="star-label"
-                    x="15"
-                    y="-15"
-                  >
+                  <text className="star-label" x="15" y="-15">
                     Opportunity {star.index + 1}
                   </text>
                 </g>
@@ -272,10 +208,8 @@ function Constellation({
             })}
           </g>
 
-          {/* A FEW BRIGHT DISTANT STARS */}
-
           <g className="distant-flares">
-            {[ 
+            {[
               { x: 110, y: 90 },
               { x: 430, y: 420 },
               { x: 820, y: 390 },
@@ -293,9 +227,11 @@ function Constellation({
         </g>
       </svg>
 
-      <div className="constellation-hint">
-        ✦ Select a connected star to explore its opportunity
-      </div>
+      {stars.length > 0 && (
+        <div className="constellation-hint">
+          ✦ Select a connected star to explore its opportunity
+        </div>
+      )}
     </div>
   )
 }
