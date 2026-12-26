@@ -1,0 +1,354 @@
+/* =================================
+   GALAXY CONTAINER
+================================= */
+
+.constellation-wrapper {
+  width: 100%;
+  min-height: 480px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 24px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      #11102b 0%,
+      #090b1c 55%,
+      #050817 100%
+    );
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.constellation-top-label {
+  display: flex;
+  justify-content: space-between;
+
+  color: #b9a5ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+
+  position: relative;
+  z-index: 2;
+}
+
+.constellation-toolbar {
+  margin-top: 25px;
+
+  color: #9292b2;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* =================================
+   SVG UNIVERSE
+================================= */
+
+.constellation {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 350px;
+  overflow: hidden;
+  position: relative;
+}
+
+.constellation-scene {
+  transform-box: view-box;
+  transform-origin: 0 0;
+
+  transition:
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =================================
+   NEBULA CLOUDS
+================================= */
+
+.galaxy-nebula {
+  opacity: 0.85;
+  pointer-events: none;
+  animation: nebulaDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaDrift {
+  0% {
+    transform: translate(-8px, 5px) scale(1);
+  }
+
+  100% {
+    transform: translate(10px, -8px) scale(1.08);
+  }
+}
+
+/* =================================
+   BACKGROUND STARS
+================================= */
+
+.background-stars {
+  pointer-events: none;
+}
+
+.background-star {
+  fill: #e8e3ff;
+
+  filter: drop-shadow(0 0 3px rgba(196, 181, 253, 0.8));
+
+  animation: starTwinkle 5s ease-in-out infinite;
+}
+
+/* =================================
+   OPPORTUNITY STARS
+================================= */
+
+.universe-star-glow {
+  opacity: 0.7;
+
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: starTwinkle 5s ease-in-out infinite;
+
+  transition: opacity 0.3s ease;
+}
+
+.universe-star-core {
+  fill: #ffffff;
+
+  stroke: #e9ddff;
+  stroke-width: 0.8;
+
+  filter: drop-shadow(0 0 5px #c4b5fd);
+
+  animation: starTwinkle 5s ease-in-out infinite;
+}
+
+/* =================================
+   NATURAL TWINKLING
+================================= */
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+  }
+
+  45% {
+    opacity: 0.65;
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 0.55;
+  }
+}
+
+.background-star:nth-child(3n) {
+  animation-delay: -1.5s;
+}
+
+.background-star:nth-child(4n) {
+  animation-delay: -2.5s;
+}
+
+.background-star:nth-child(5n) {
+  animation-delay: -3.5s;
+}
+
+/* =================================
+   CONSTELLATION CONNECTIONS
+================================= */
+
+.constellation-lines {
+  opacity: 0.8;
+  transition: opacity 0.5s ease;
+}
+
+.constellation-lines line {
+  fill: none;
+
+  stroke: rgba(200, 180, 255, 0.55);
+  stroke-width: 1;
+
+  stroke-dasharray: none;
+
+  filter: drop-shadow(0 0 3px rgba(167, 139, 250, 0.35));
+}
+
+/* =================================
+   OPPORTUNITY INTERACTION
+================================= */
+
+.constellation-star {
+  cursor: pointer;
+  outline: none;
+}
+
+.opportunity-hit-area {
+  fill: transparent;
+  stroke: transparent;
+  pointer-events: all;
+}
+
+.constellation-star:hover .universe-star-glow,
+.constellation-star.selected .universe-star-glow {
+  opacity: 1;
+}
+
+.constellation-star:hover .universe-star-core,
+.constellation-star.selected .universe-star-core {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 9px #c4b5fd);
+}
+
+.star-label {
+  fill: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.3s ease;
+}
+
+.constellation-star:hover .star-label,
+.constellation-star.selected .star-label {
+  opacity: 1;
+}
+
+.constellation-star:focus-visible .universe-star-core {
+  stroke: #67e8f9;
+  stroke-width: 2;
+}
+
+/* =================================
+   DISTANT STAR FLARES
+================================= */
+
+.distant-flares {
+  pointer-events: none;
+}
+
+.distant-flare path {
+  fill: #e9ddff;
+  filter: drop-shadow(0 0 6px #a78bfa);
+
+  animation: flareTwinkle 4s ease-in-out infinite;
+}
+
+@keyframes flareTwinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* =================================
+   ZOOM ANIMATION
+================================= */
+
+.constellation-zooming .constellation-star:not(.selected) {
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.constellation-zooming .constellation-lines {
+  opacity: 0.12;
+}
+
+.constellation-zooming .constellation-scene {
+  will-change: transform;
+}
+
+/* =================================
+   BOTTOM HINT
+================================= */
+
+.constellation-hint {
+  text-align: center;
+  color: #9292b2;
+  font-size: 13px;
+  margin-top: -5px;
+  position: relative;
+  z-index: 2;
+}
+
+/* =================================
+   EMPTY STATE
+================================= */
+
+.constellation-empty {
+  padding: 70px 20px;
+  text-align: center;
+
+  background: #080b1b;
+
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  border-radius: 24px;
+
+  color: #ffffff;
+}
+
+.empty-star {
+  color: #a78bfa;
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.constellation-empty p {
+  color: #999bb5;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 650px) {
+  .constellation-wrapper {
+    padding: 15px;
+    min-height: 300px;
+  }
+
+  .constellation {
+    min-height: 240px;
+  }
+
+  .star-label {
+    font-size: 16px;
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .background-star,
+  .universe-star-glow,
+  .universe-star-core,
+  .galaxy-nebula,
+  .distant-flare path {
+    animation: none;
+  }
+
+  .constellation-scene {
+    transition: none;
+  }
+}
