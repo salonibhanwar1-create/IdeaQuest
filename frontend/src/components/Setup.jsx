@@ -47,9 +47,14 @@ function Setup() {
     setLoading(true)
 
     try {
-      // Send the complete profile to the research discovery pipeline.
+      const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
+
+      if (!API_BASE_URL) {
+        throw new Error('Backend API URL is not configured.')
+      }
+
       const response = await fetch(
-        'http://localhost:5000/api/research/discover',
+        `${API_BASE_URL}/api/research/discover`,
         {
           method: 'POST',
           headers: {
@@ -67,7 +72,6 @@ function Setup() {
         )
       }
 
-      // Pass the complete research results to the Results page.
       navigate('/results', {
         state: {
           data: result.data,
@@ -90,7 +94,6 @@ function Setup() {
     <div className="setup-page">
       <div className="setup-container">
 
-        {/* HEADER */}
         <div className="setup-header">
           <h1>Let's discover something worth building.</h1>
           <p>
@@ -98,7 +101,6 @@ function Setup() {
           </p>
         </div>
 
-        {/* PROGRESS */}
         <div className="setup-progress">
           <div className={`progress-step ${step >= 1 ? 'active' : ''}`}>
             <span>1</span>
@@ -113,7 +115,6 @@ function Setup() {
           </div>
         </div>
 
-        {/* STEP 1 */}
         {step === 1 && (
           <form onSubmit={handleContinue} className="setup-form">
 
@@ -190,7 +191,6 @@ function Setup() {
           </form>
         )}
 
-        {/* STEP 2 */}
         {step === 2 && (
           <form onSubmit={handleSubmit} className="setup-form">
 
